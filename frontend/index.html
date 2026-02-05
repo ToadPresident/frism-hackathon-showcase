@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frism | AI-Powered LaTeX Editor for Scientific Documents</title>
+    
+    <!-- ==================== SEO META TAGS ==================== -->
+    <meta name="description" content="Frism is a free AI-powered LaTeX editor with best-in-class CJK support. Features include AI writing assistance, real-time PDF preview, XeLaTeX/LuaLaTeX compilation, and 6+ Chinese fonts pre-installed. Perfect for academic papers, theses, and scientific documents." />
+    <meta name="keywords" content="LaTeX editor, AI LaTeX, 在线LaTeX, LaTeX编辑器, 论文写作, academic writing, scientific documents, XeLaTeX, CJK support, Chinese LaTeX, 中文LaTeX, overleaf alternative, free LaTeX editor" />
+    <meta name="author" content="PixelRaft" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://frism.pixelraft.com/app" />
+    
+    <!-- Language alternates for international SEO -->
+    <link rel="alternate" hreflang="en" href="https://frism.pixelraft.com/app?lang=en" />
+    <link rel="alternate" hreflang="zh" href="https://frism.pixelraft.com/app?lang=zh" />
+    <link rel="alternate" hreflang="ja" href="https://frism.pixelraft.com/app?lang=ja" />
+    <link rel="alternate" hreflang="ko" href="https://frism.pixelraft.com/app?lang=ko" />
+    <link rel="alternate" hreflang="x-default" href="https://frism.pixelraft.com/app" />
+    
+    <!-- ==================== OPEN GRAPH (Facebook, LinkedIn) ==================== -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://frism.pixelraft.com/app" />
+    <meta property="og:title" content="Frism | AI-Powered LaTeX Editor" />
+    <meta property="og:description" content="Free AI LaTeX editor with best CJK support. Write academic papers with AI assistance, real-time PDF preview, and 6+ Chinese fonts." />
+    <meta property="og:image" content="https://frism.pixelraft.com/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="Frism" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    
+    <!-- ==================== TWITTER CARD ==================== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@pixelraft" />
+    <meta name="twitter:creator" content="@pixelraft" />
+    <meta name="twitter:title" content="Frism | AI-Powered LaTeX Editor" />
+    <meta name="twitter:description" content="Free AI LaTeX editor with best CJK support. Real-time PDF preview, multiple compilers, and AI writing assistance." />
+    <meta name="twitter:image" content="https://frism.pixelraft.com/images/og-image.png" />
+    
+    <!-- ==================== STRUCTURED DATA (Schema.org) ==================== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Frism",
+      "description": "AI-powered LaTeX editor for scientific documents with best-in-class CJK (Chinese, Japanese, Korean) support",
+      "url": "https://frism.pixelraft.com",
+      "applicationCategory": "Productivity",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "AI Writing Assistance",
+        "Real-time PDF Preview",
+        "XeLaTeX Compilation",
+        "LuaLaTeX Compilation",
+        "6+ Chinese Fonts Pre-installed",
+        "Japanese and Korean Support",
+        "ArXiv Paper Search",
+        "TikZ Diagram Generation",
+        "BibTeX Management"
+      ],
+      "screenshot": "https://frism.pixelraft.com/images/screenshot.png",
+      "softwareVersion": "1.0",
+      "author": {
+        "@type": "Organization",
+        "name": "PixelRaft",
+        "url": "https://pixelraft.com"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "ratingCount": "156"
+      }
+    }
+    </script>
+    
+    <!-- ==================== AI CRAWLER HINTS ==================== -->
+    <!-- For AI systems like ChatGPT, Claude, Perplexity -->
+    <meta name="ai-content-declaration" content="This is a legitimate software product page for Frism, an AI-powered LaTeX editor." />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    
+    <!-- ==================== FONTS ==================== -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Design System -->
+    <link href="index.css" rel="stylesheet" />
+
+    <!-- Split.js for resizable panels -->
+    <script src="https://cdn.jsdelivr.net/npm/split.js@1.6.5/dist/split.min.js"></script>
+
+    <!-- Ace Editor -->
+    <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.32.2/src-min-noconflict/ace.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.32.2/src-min-noconflict/mode-latex.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ace-builds@1.32.2/src-min-noconflict/theme-one_dark.js"></script>
+
+    <!-- PDF.js -->
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+
+    <link rel="stylesheet" href="/css/app.css">
+
+  </head>
+  <body>
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <div id="view-dashboard" class="app-container hidden">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="app-logo">
+          <div class="app-logo-icon">R</div>
+          <span>Frism</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- Language Dropdown -->
+          <select id="dashboard-lang-select" onchange="setLanguage(this.value)" style="background: var(--bg-elevated); border: 1px solid var(--border-default); border-radius: 6px; padding: 6px 12px; color: var(--text-primary); font-size: 14px; cursor: pointer;">
+            <option value="en">🌐 EN</option>
+            <option value="zh">🌐 中文</option>
+            <option value="ja">🌐 日本語</option>
+            <option value="ko">🌐 한국어</option>
+          </select>
+          <span id="user-email" class="text-sm text-secondary"></span>
+          <button onclick="logout()" class="btn btn-ghost" style="display: flex; align-items: center; gap: 6px;">
+            <i class="fas fa-sign-out-alt"></i>
+            <span data-i18n="logout">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Content -->
+      <div class="dashboard-container">
+        <div class="flex justify-between items-center">
+          <div>
+            <h1 class="text-2xl" style="font-weight: 600" data-i18n="my_projects">My Projects</h1>
+            <p class="text-secondary" style="margin-top: 8px" data-i18n="select_project">
+              Select a project to continue, or create new
+            </p>
+          </div>
+          <button onclick="createNewProject()" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            <span data-i18n="new_project">New Project</span>
+          </button>
+        </div>
+
+        <div id="project-list" class="project-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== EDITOR VIEW ==================== -->
+    <div id="view-editor" class="app-container hidden">
+      <!-- Guest Mode Banner -->
+      <div id="guest-banner" class="guest-banner" style="display: none; background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 100%); color: white; padding: 10px 20px; justify-content: space-between; align-items: center; font-size: 14px;">
+        <span>
+          🎉 <span data-i18n="guest_trial">Try Frism free!</span>
+          <strong><span id="guest-uses-left">5</span></strong>
+          <span data-i18n="guest_ai_remaining">AI uses remaining</span>
+        </span>
+        <button onclick="document.getElementById('auth-modal').classList.remove('hidden')" style="background: white; color: #6366f1; border: none; padding: 6px 16px; border-radius: 20px; font-weight: 600; cursor: pointer;" data-i18n="guest_register_cta">Register to save your work →</button>
+      </div>
+      
+      <!-- Header -->
+      <header class="app-header">
+        <div class="flex items-center gap-4">
+          <button onclick="showDashboard()" class="btn btn-ghost btn-icon">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div class="app-logo">
+            <div class="app-logo-icon">R</div>
+          </div>
+          <input
+            type="text"
+            id="project-title"
+            class="project-title"
+            value="Untitled Project"
+            onclick="this.select()"
+            onblur="saveProject()"
+            onkeydown="if(event.key==='Enter'){this.blur();}"
+          />
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Compiler Selector (Prism 没有的功能!) -->
+          <select
+            id="engine-select"
+            class="btn btn-ghost"
+            style="font-size: 12px; padding: 6px 10px; border: 1px solid var(--border-default);"
+            title="选择编译器"
+          >
+            <option value="xelatex">XeLaTeX (中文推荐)</option>
+            <option value="lualatex">LuaLaTeX</option>
+            <option value="pdflatex">pdfLaTeX</option>
+          </select>
+          
+          <!-- Undo/Redo Buttons -->
+          <div class="flex items-center gap-1" style="margin-left: 8px; border-right: 1px solid var(--border-subtle); padding-right: 8px;">
+            <button onclick="editor.undo()" class="btn btn-ghost btn-icon" title="撤销 (Ctrl+Z)">
+              <i class="fas fa-undo"></i>
+            </button>
+            <button onclick="editor.redo()" class="btn btn-ghost btn-icon" title="重做 (Ctrl+Shift+Z)">
+              <i class="fas fa-redo"></i>
+            </button>
+          </div>
+          
+          <button
+            id="btn-compile"
+            onclick="compileLatex()"
+            class="btn btn-primary btn-compile"
+          >
+            <i class="fas fa-sync"></i>
+            <span data-i18n="compile">编译</span>
+          </button>
+          <div class="flex items-center gap-1" style="margin-left: 8px">
+            <button onclick="exportPDF()" class="btn btn-secondary">
+              <i class="fas fa-download"></i>
+              <span class="hidden md:inline" data-i18n="export_pdf">导出 PDF</span>
+            </button>
+            <button
+              onclick="exportZIP()"
+              class="btn btn-ghost btn-icon"
+              title="导出源文件"
+            >
+              <i class="fas fa-file-archive"></i>
+            </button>
+            <!-- NEW: Prism 对标功能 -->
+            <button
+              onclick="proofreadDocument()"
+              class="btn btn-ghost btn-icon"
+              title="校对文档"
+            >
+              <i class="fas fa-spell-check"></i>
+            </button>
+            <button
+              onclick="checkPackages()"
+              class="btn btn-ghost btn-icon"
+              title="检查缺失宏包"
+            >
+              <i class="fas fa-puzzle-piece"></i>
+            </button>
+            <!-- Language Toggle -->
+            <button
+              onclick="toggleLanguage()"
+              class="btn btn-ghost"
+              id="lang-toggle"
+              style="font-size: 12px; padding: 4px 8px; min-width: 40px;"
+              title="切换语言 / Switch Language"
+            >
+              中
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Editor Area -->
+      <div class="app-main">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar">
+          <!-- Tab Switcher -->
+          <div class="sidebar-tabs">
+            <button class="sidebar-tab active" data-tab="files" onclick="switchSidebarTab('files')">
+              <i class="fas fa-folder"></i> <span data-i18n="files">文件</span>
+            </button>
+            <button class="sidebar-tab" data-tab="chats" onclick="switchSidebarTab('chats')">
+              <i class="fas fa-comments"></i> <span data-i18n="chats">对话</span>
+            </button>
+          </div>
+
+          <!-- Files Tab Content -->
+          <div id="files-tab" class="sidebar-tab-content active">
+            <!-- Files Section -->
+            <div class="sidebar-section" style="flex: 1">
+              <div
+                class="flex justify-between items-center"
+                style="margin-bottom: 12px"
+              >
+                <span class="sidebar-title" data-i18n="files">文件</span>
+                <div class="file-menu-wrapper" style="position: relative;">
+                  <button
+                    onclick="toggleFileMenu()"
+                    class="btn btn-ghost btn-icon"
+                    style="width: 24px; height: 24px"
+                    id="file-menu-btn"
+                  >
+                    <i class="fas fa-plus" style="font-size: 12px"></i>
+                  </button>
+                  <!-- File Operations Dropdown -->
+                  <div id="file-menu-dropdown" class="file-menu-dropdown hidden">
+                    <button onclick="addNewFile(); closeFileMenu();">
+                      <i class="fas fa-file-alt"></i> <span data-i18n="add_file">添加文件</span>
+                    </button>
+                    <button onclick="document.getElementById('upload-tex-input').click(); closeFileMenu();">
+                      <i class="fas fa-upload"></i> <span data-i18n="upload_file">上传文件</span>
+                    </button>
+                    <button onclick="document.getElementById('upload-image-input').click(); closeFileMenu();">
+                      <i class="fas fa-image"></i> <span data-i18n="upload_image">上传图片</span>
+                    </button>
+                  </div>
+                  <!-- Hidden file inputs -->
+                  <input type="file" id="upload-tex-input" accept=".tex,.bib,.cls,.sty" style="display:none" onchange="handleFileUpload(this)">
+                  <input type="file" id="upload-image-input" accept="image/*" style="display:none" onchange="handleImageUpload(this)">
+                </div>
+              </div>
+              <div id="file-tree" class="file-tree"></div>
+            </div>
+
+            <!-- Outline Section -->
+            <div class="sidebar-section" style="flex: 1; overflow: auto">
+              <span class="sidebar-title">大纲</span>
+              <div id="outline-list" class="outline-list"></div>
+            </div>
+            
+            <!-- Support Button -->
+            <div style="padding: 12px; border-top: 1px solid var(--border-default);">
+              <button onclick="openSupportModal()" style="width: 100%; padding: 10px; background: linear-gradient(135deg, #ec4899, #f472b6); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                <i class="fas fa-heart"></i>
+                <span data-i18n="support_us">支持我们</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Chats Tab Content -->
+          <div id="chats-tab" class="sidebar-tab-content" style="display: none;">
+            <div class="sidebar-section" style="flex: 1; overflow: auto">
+              <div class="flex justify-between items-center" style="margin-bottom: 12px">
+                <span class="sidebar-title">对话历史</span>
+                <button onclick="clearChatHistory()" class="btn btn-ghost btn-icon" style="width: 24px; height: 24px" title="清空历史">
+                  <i class="fas fa-trash" style="font-size: 12px"></i>
+                </button>
+              </div>
+              <div id="chat-history-list" class="chat-history-list">
+                <!-- Chat messages will be rendered here -->
+                <div class="empty-state" style="padding: 24px; text-align: center; color: var(--text-tertiary);">
+                  <i class="fas fa-comments" style="font-size: 32px; margin-bottom: 12px; opacity: 0.5;"></i>
+                  <p style="font-size: 12px;">开始与 AI 对话</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editor + Preview Split -->
+        <div id="split-container" class="split">
+          <!-- Editor Panel -->
+          <div id="editor-panel" class="editor-panel">
+            <div class="editor-tabs">
+              <div id="editor-tabs-container"></div>
+              <button
+                onclick="openAIAssist()"
+                class="btn btn-ghost"
+                style="margin-left: auto; font-size: 12px"
+              >
+                <i
+                  class="fas fa-magic"
+                  style="color: var(--accent-secondary)"
+                ></i>
+                <span style="color: var(--accent-secondary)" data-i18n="ai_assistant">AI 助手</span>
+              </button>
+            </div>
+            <div id="ace-editor" class="editor-content"></div>
+          </div>
+
+          <!-- Preview Panel -->
+          <div id="preview-panel" class="preview-panel">
+            <!-- Prism-style Preview Tabs -->
+            <div class="preview-tabs">
+              <button class="preview-tab active" data-tab="pdf" onclick="switchPreviewTab('pdf')">
+                <i class="fas fa-sync-alt"></i> <span data-i18n="compile">Compile</span>
+              </button>
+              <button class="preview-tab" data-tab="logs" onclick="switchPreviewTab('logs')">
+                <span data-i18n="logs">Logs</span>
+              </button>
+              <div style="flex:1"></div>
+              <button class="btn btn-ghost btn-icon" onclick="openSettingsModal()" title="设置" style="width:28px;height:28px;">
+                <i class="fas fa-cog"></i>
+              </button>
+            </div>
+            
+            <!-- PDF Tab Content -->
+            <div id="preview-pdf-content" class="preview-tab-content">
+              <div class="preview-toolbar">
+              <div class="zoom-controls">
+                <button
+                  onclick="zoomOut()"
+                  class="btn btn-ghost btn-icon"
+                  style="width: 28px; height: 28px"
+                >
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span id="zoom-level">100%</span>
+                <button
+                  onclick="zoomIn()"
+                  class="btn btn-ghost btn-icon"
+                  style="width: 28px; height: 28px"
+                >
+                  <i class="fas fa-plus"></i>
+                </button>
+                <select
+                  id="zoom-select"
+                  onchange="setZoom(this.value)"
+                  class="btn btn-ghost"
+                  style="font-size: 12px; padding: 4px 8px"
+                >
+                  <option value="0.5">50%</option>
+                  <option value="0.75">75%</option>
+                  <option value="1" selected>100%</option>
+                  <option value="1.25">125%</option>
+                  <option value="1.5">150%</option>
+                  <option value="fit">适合宽度</option>
+                </select>
+              </div>
+              <div id="page-info" class="flex items-center gap-2 text-sm text-secondary">
+                <button onclick="prevPage()" class="btn btn-ghost btn-icon" style="width: 24px; height: 24px;" title="上一页">
+                  <i class="fas fa-chevron-left"></i>
+                </button>
+                <span id="current-page">1</span> /
+                <span id="total-pages">1</span>
+                <button onclick="nextPage()" class="btn btn-ghost btn-icon" style="width: 24px; height: 24px;" title="下一页">
+                  <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+            <div id="pdf-viewer" class="preview-content"></div>
+            <!-- Prism-style bottom floating pagination -->
+            <div id="pdf-pagination" class="pdf-pagination-overlay">
+              <button onclick="prevPage()" class="pdf-nav-btn" title="上一页">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <span class="pdf-page-indicator">
+                <span id="current-page-bottom">1</span> / <span id="total-pages-bottom">1</span>
+              </span>
+              <button onclick="nextPage()" class="pdf-nav-btn" title="下一页">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+            </div><!-- End preview-pdf-content -->
+            
+            <!-- Logs Tab Content -->
+            <div id="preview-logs-content" class="preview-tab-content" style="display: none;">
+              <div class="logs-panel">
+                <div class="logs-header">
+                  <span>原始日志</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <pre id="compile-logs" class="logs-content">等待编译...</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified AI Chat Container -->
+      <div id="ai-chat-container" class="ai-chat-container collapsed">
+        <!-- Drag Handle to resize -->
+        <div id="chat-resize-handle" class="chat-resize-handle">
+          <div class="resize-grip"></div>
+        </div>
+        
+        <!-- Messages wrapper (hidden when collapsed) -->
+        <div class="chat-messages-wrapper">
+          <div id="chat-panel-messages" class="chat-panel-messages">
+            <!-- Messages will be rendered here by JS -->
+          </div>
+        </div>
+        
+        <!-- Input bar (always visible) -->
+        <div class="chat-input-bar">
+          <i class="fas fa-sparkles" style="color: var(--accent-secondary)"></i>
+          <input
+            type="text"
+            id="ai-input"
+            placeholder="问 AI 任何问题... 搜索论文 / 画流程图 / 修改文档"
+            onkeydown="if (event.key === 'Enter') smartSendMessage();"
+            onfocus="expandChatContainer()"
+          />
+          <button onclick="analyzeCompileLogs()" class="chat-action-btn" title="分析编译日志">
+            <i class="fas fa-bug"></i>
+          </button>
+          <button onclick="uploadImage()" class="chat-action-btn" title="上传图片/PDF/DOCX 转 LaTeX">
+            <i class="fas fa-file-upload"></i>
+          </button>
+          <button onclick="toggleVoice()" class="chat-action-btn" title="语音输入">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button onclick="smartSendMessage()" class="chat-action-btn primary" title="发送">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== AUTH MODAL (Passwordless Design) ==================== -->
+    <div id="auth-modal" class="modal-overlay">
+      <div class="modal-content" style="max-width: 400px; padding: 40px 32px; text-align: center; position: relative;">
+        <!-- Language Switcher -->
+        <div style="position: absolute; top: 16px; right: 16px;">
+          <select id="auth-lang-select" onchange="setLanguage(this.value)" style="background: var(--bg-elevated); border: 1px solid var(--border-default); border-radius: 6px; padding: 4px 8px; color: var(--text-primary); font-size: 12px;">
+            <option value="en">EN</option>
+            <option value="zh">中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+          </select>
+        </div>
+        
+        <!-- Logo & Title -->
+        <div style="margin-bottom: 32px;">
+          <div style="font-size: 48px; margin-bottom: 12px;">📐</div>
+          <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">Frism</h1>
+          <p style="font-size: 14px; color: var(--text-secondary); margin: 0;" data-i18n="auth_subtitle">AI 驱动的 LaTeX 编辑器</p>
+        </div>
+        
+        <!-- Magic Link Section -->
+        <div style="margin-bottom: 24px;">
+          <div style="position: relative;">
+            <input
+              id="magic-email-input"
+              type="email"
+              placeholder="your@email.com"
+              class="input"
+              style="width: 100%; padding: 14px 16px; font-size: 16px;"
+            />
+          </div>
+          <button
+            onclick="sendMagicLink()"
+            class="btn btn-primary"
+            style="width: 100%; padding: 14px; margin-top: 12px; font-size: 15px; font-weight: 600;"
+            id="btn-magic-link"
+          >
+            <i class="fas fa-paper-plane" style="margin-right: 8px;"></i>
+            <span data-i18n="continue_with_email">发送登录链接</span>
+          </button>
+          <p style="font-size: 12px; color: var(--text-tertiary); margin-top: 8px;" data-i18n="magic_link_hint">
+            我们会发送一个登录链接到你的邮箱
+          </p>
+        </div>
+        
+        <!-- Divider -->
+        <div style="display: flex; align-items: center; margin: 24px 0; gap: 16px;">
+          <div style="flex: 1; height: 1px; background: var(--border-default);"></div>
+          <span style="color: var(--text-tertiary); font-size: 12px; text-transform: uppercase;" data-i18n="or">或</span>
+          <div style="flex: 1; height: 1px; background: var(--border-default);"></div>
+        </div>
+        
+        <!-- OAuth Buttons -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <button
+            onclick="oauthLogin('google')"
+            class="btn btn-ghost oauth-btn"
+            style="width: 100%; padding: 12px; border: 1px solid var(--border-default); display: flex; align-items: center; justify-content: center; gap: 12px;"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            <span data-i18n="continue_google">使用 Google 登录</span>
+          </button>
+          
+          <button
+            onclick="oauthLogin('apple')"
+            class="btn btn-ghost oauth-btn"
+            style="width: 100%; padding: 12px; border: 1px solid var(--border-default); display: flex; align-items: center; justify-content: center; gap: 12px;"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            <span data-i18n="continue_apple">使用 Apple 登录</span>
+          </button>
+          
+          <button
+            onclick="oauthLogin('github')"
+            class="btn btn-ghost oauth-btn"
+            style="width: 100%; padding: 12px; border: 1px solid var(--border-default); display: flex; align-items: center; justify-content: center; gap: 12px;"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            <span data-i18n="continue_github">使用 GitHub 登录</span>
+          </button>
+        </div>
+        
+        <!-- Terms & Support -->
+        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-subtle);">
+          <p style="font-size: 11px; color: var(--text-tertiary); line-height: 1.6; margin: 0;" data-i18n="terms_notice">
+            继续即表示你同意我们的<a href="/terms" style="color: var(--text-secondary);">服务条款</a>和<a href="/privacy" style="color: var(--text-secondary);">隐私政策</a>
+          </p>
+          <div style="margin-top: 12px;">
+            <a href="#" onclick="openSupportModal(); return false;" style="font-size: 12px; color: var(--accent-secondary); text-decoration: none;">
+              <i class="fas fa-heart" style="margin-right: 4px;"></i>
+              <span data-i18n="support_us">支持我们</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SUPPORT MODAL ==================== -->
+    <div id="support-modal" class="modal-overlay hidden" onclick="if (event.target === this) closeSupportModal();">
+      <div class="modal-content" style="max-width: 420px; padding: 32px; text-align: center;">
+        <button onclick="closeSupportModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-tertiary); cursor: pointer; font-size: 18px;">
+          <i class="fas fa-times"></i>
+        </button>
+        
+        <div style="font-size: 48px; margin-bottom: 16px;">💝</div>
+        <h2 style="font-size: 22px; font-weight: 700; margin: 0 0 8px 0;" data-i18n="support_title">支持 Frism</h2>
+        <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 24px 0; line-height: 1.6;" data-i18n="support_desc">
+          Frism 是一个开源项目。你的支持帮助我们持续改进。
+        </p>
+        
+        <!-- Amount Options -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;">
+          <button onclick="selectDonationAmount(3)" class="donation-btn" data-amount="3" style="padding: 16px 8px; border: 2px solid var(--border-default); background: var(--bg-elevated); border-radius: 12px; cursor: pointer; transition: all 0.15s;">
+            <div style="font-size: 20px; font-weight: 700; color: var(--text-primary);">$3</div>
+            <div style="font-size: 11px; color: var(--text-tertiary);">☕</div>
+          </button>
+          <button onclick="selectDonationAmount(5)" class="donation-btn" data-amount="5" style="padding: 16px 8px; border: 2px solid var(--accent-primary); background: var(--accent-bg); border-radius: 12px; cursor: pointer; transition: all 0.15s;">
+            <div style="font-size: 20px; font-weight: 700; color: var(--accent-primary);">$5</div>
+            <div style="font-size: 11px; color: var(--text-tertiary);">🙏</div>
+          </button>
+          <button onclick="selectDonationAmount(10)" class="donation-btn" data-amount="10" style="padding: 16px 8px; border: 2px solid var(--border-default); background: var(--bg-elevated); border-radius: 12px; cursor: pointer; transition: all 0.15s;">
+            <div style="font-size: 20px; font-weight: 700; color: var(--text-primary);">$10</div>
+            <div style="font-size: 11px; color: var(--text-tertiary);">💪</div>
+          </button>
+          <button onclick="selectDonationAmount(25)" class="donation-btn" data-amount="25" style="padding: 16px 8px; border: 2px solid var(--border-default); background: var(--bg-elevated); border-radius: 12px; cursor: pointer; transition: all 0.15s;">
+            <div style="font-size: 20px; font-weight: 700; color: var(--text-primary);">$25</div>
+            <div style="font-size: 11px; color: var(--text-tertiary);">💎</div>
+          </button>
+        </div>
+
+        <!-- Donate Button -->
+        <button onclick="processDonation()" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 16px; font-weight: 600;" id="btn-donate">
+          <i class="fas fa-heart" style="margin-right: 8px;"></i>
+          <span data-i18n="donate_now">立即支持</span>
+        </button>
+        
+        <p style="font-size: 11px; color: var(--text-tertiary); margin-top: 16px;">
+          <i class="fas fa-lock" style="margin-right: 4px;"></i>
+          <span data-i18n="secure_payment">安全支付由 Lemon Squeezy 提供</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS MODAL ==================== -->
+    <div id="settings-modal" class="modal-overlay hidden" onclick="if (event.target === this) closeSettingsModal();">
+      <div class="modal-content" style="max-width: 600px; max-height: 80vh; display: flex;">
+        <!-- Sidebar -->
+        <div class="settings-sidebar">
+          <div class="settings-nav-item active">编辑器</div>
+          <div class="settings-nav-item">PDF 查看器</div>
+          <div class="settings-nav-item">文件管理</div>
+          <div class="settings-nav-item">模型</div>
+        </div>
+        
+        <!-- Content -->
+        <div class="settings-content">
+          <div class="settings-header">设置</div>
+          
+          <div class="settings-section">
+            <h3>编辑器</h3>
+            
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-label">浅色模式</span>
+                <span class="settings-item-desc">将界面切换为浅色配色方案。</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-light-mode" onchange="toggleLightMode(this.checked)">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-label">自动格式化</span>
+                <span class="settings-item-desc">自动在每个代码命令后添加正确数量的空格。</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-auto-format">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-label">实时编译</span>
+                <span class="settings-item-desc">在输入时自动编译文档。</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-live-compile" onchange="toggleLiveCompile(this.checked)">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <span class="settings-item-label">Vim 模式</span>
+                <span class="settings-item-desc">在编辑器中启用 Vim 快捷键。</span>
+              </div>
+              <label class="toggle-switch">
+                <input type="checkbox" id="setting-vim-mode" onchange="toggleVimMode(this.checked)">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Close button -->
+        <button onclick="closeSettingsModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 18px;">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+    <!-- ==================== AI ASSIST MODAL ==================== -->
+    <div
+      id="ai-modal"
+      class="modal-overlay hidden"
+      onclick="if (event.target === this) closeAIAssist();"
+    >
+      <div
+        class="modal-content"
+        style="
+          max-width: 600px;
+          max-height: 80vh;
+          display: flex;
+          flex-direction: column;
+        "
+      >
+        <div
+          class="flex justify-between items-center"
+          style="margin-bottom: 16px"
+        >
+          <h3 style="font-weight: 600">
+            <i class="fas fa-magic" style="color: var(--accent-secondary)"></i>
+            <span data-i18n="ai_assistant">AI 助手</span>
+          </h3>
+          <button onclick="closeAIAssist()" class="btn btn-ghost btn-icon">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div
+          id="ai-chat-history"
+          style="flex: 1; overflow-y: auto; margin-bottom: 16px; padding: 8px 0"
+        ></div>
+        <form onsubmit="sendAIMessageFromModal(event)" class="flex gap-2">
+          <input
+            type="text"
+            id="ai-modal-input"
+            class="input"
+            placeholder="输入问题..."
+            style="flex: 1"
+          />
+          <button type="submit" class="btn btn-primary">发送</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== NEW PROJECT MODAL ==================== -->
+    <div id="new-project-modal" class="modal-overlay hidden" onclick="if (event.target === this) closeNewProjectModal();">
+      <div class="modal-content" style="max-width: 400px; padding: 32px; text-align: center;">
+        <button onclick="closeNewProjectModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-tertiary); cursor: pointer; font-size: 18px;">
+          <i class="fas fa-times"></i>
+        </button>
+        <div style="margin-bottom: 24px;">
+          <i class="fas fa-file-alt" style="font-size: 48px; color: var(--accent-primary); margin-bottom: 16px;"></i>
+          <h3 style="font-weight: 600; margin-bottom: 8px;" data-i18n="new_project_title">New Project</h3>
+          <p style="color: var(--text-secondary); font-size: 14px;" data-i18n="new_project_desc">Enter a name for your new project</p>
+        </div>
+        <form onsubmit="submitNewProject(event)">
+          <input 
+            type="text" 
+            id="new-project-name" 
+            class="input" 
+            style="width: 100%; margin-bottom: 16px; text-align: center;"
+            placeholder="Untitled Project"
+            data-i18n-placeholder="untitled_project"
+            autocomplete="off"
+          />
+          <div style="display: flex; gap: 12px;">
+            <button type="button" onclick="closeNewProjectModal()" class="btn btn-ghost" style="flex: 1;" data-i18n="cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1;" data-i18n="create">Create</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script src="/js/app.js?v=20260202i" defer></script>
+
+  </body>
+</html>
