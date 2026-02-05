@@ -38,8 +38,8 @@ Frism is a cloud-native LaTeX editor designed for high availability and global a
               │              │              │
               ▼              ▼              ▼
        ┌───────────┐  ┌───────────┐  ┌───────────┐
-       │  MongoDB  │  │  Qwen AI  │  │  Resend   │
-       │  Atlas    │  │  (LLM)    │  │  (Email)  │
+       │  MongoDB  │  │ Gemini 3 │  │  Resend   │
+       │  Atlas    │  │  Flash   │  │  (Email)  │
        └───────────┘  └───────────┘  └───────────┘
 ```
 
@@ -78,12 +78,12 @@ Full TeX Live distribution containerized with:
 
 ### 4. External Services
 
-| Service      | Provider          | Purpose                      |
-| ------------ | ----------------- | ---------------------------- |
-| **Database** | MongoDB Atlas     | Project storage, user data   |
-| **LLM**      | Alibaba Dashscope | AI chat, document assistance |
-| **Email**    | Resend            | Magic link authentication    |
-| **Hosting**  | Google Cloud Run  | Serverless container hosting |
+| Service      | Provider              | Purpose                      |
+| ------------ | --------------------- | ---------------------------- |
+| **Database** | MongoDB Atlas         | Project storage, user data   |
+| **LLM**      | Google Gemini 3 Flash | AI chat, document assistance |
+| **Email**    | Resend                | Magic link authentication    |
+| **Hosting**  | Google Cloud Run      | Serverless container hosting |
 
 ---
 

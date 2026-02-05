@@ -85,7 +85,7 @@ graph TB
     end
 
     subgraph "Services"
-        LLM[Qwen LLM API]
+        LLM[Gemini 3 Flash API]
         DB[(MongoDB)]
         AUTH[Magic Link Auth]
     end
@@ -103,10 +103,10 @@ graph TB
 ### Tech Stack
 
 | Layer         | Technology                                    |
-| ------------- | --------------------------------------------- |
+| ------------- | --------------------------------------------- | --- |
 | **Frontend**  | HTML5, Vanilla JavaScript, Ace Editor, PDF.js |
 | **Backend**   | Python FastAPI                                |
-| **AI Engine** | Alibaba Cloud Dashscope (Qwen-Plus)           |
+| **AI Engine** | Google Gemini 3 Flash                         |     |
 | **Rendering** | TeX Live (XeLaTeX, LuaLaTeX, pdfLaTeX)        |
 | **Database**  | MongoDB                                       |
 | **Auth**      | Magic Link (Resend Email API)                 |
